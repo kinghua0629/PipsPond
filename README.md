@@ -46,7 +46,11 @@ Rub Pip’s nose for good luck
 - **Private.** No sign-in, network service or activity monitoring. Progress stays on your Mac.
 - **Demo mode.** See a whole day in one minute without touching your regular progress.
 
-## Getting started
+## Download
+
+Get the DMG from the [latest release](https://github.com/kinghua0629/PipsPond/releases/latest), open it and drag the app to Applications. You need a Mac with Apple silicon and macOS 14 or later. The app isn’t notarized, so if macOS blocks it, open **System Settings > Privacy & Security** and choose **Open Anyway**.
+
+## Build from source
 
 You need a Mac with Apple silicon, macOS 14 or later, and Xcode 27 or later. The native Liquid Glass treatment and optional Foundation Models prompts require macOS 26 or later.
 
