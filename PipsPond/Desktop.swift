@@ -28,6 +28,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
     private var hovering = false
     private var hideTask: Task<Void, Never>?
     private let pond = NSPopover()
+    private var pondClosing: UUID?
     private let pondAnchor = NSView(frame: NSRect(x: 0, y: 0, width: 1, height: 1))
     private var welcome: NSWindow?
     private var visibility = NSMenuItem()
@@ -275,7 +276,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
     @objc private func togglePet() {
         if panel.isVisible {
             stopWalking()
-            pond.performClose(nil)
+            pond.close()
             hover(false, immediate: true)
             panel.orderOut(nil)
             bubble.orderOut(nil)
@@ -314,6 +315,8 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
     @objc private func openPond() {
         showPet()
         guard let view = panel.contentView else { return }
+        if pondClosing != nil { pond.close() }
+        let opening = !pond.isShown
         model.tick()
         bubble.orderOut(nil)
         hover(false, immediate: true)
@@ -324,6 +327,47 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
         let x = left ? view.bounds.minX : view.bounds.maxX - 1
         pondAnchor.setFrameOrigin(NSPoint(x: x, y: view.bounds.midY))
         pond.show(relativeTo: pondAnchor.bounds, of: pondAnchor, preferredEdge: left ? .minX : .maxX)
+        if opening { animatePond(opening: true) }
+    }
+
+    /// Slides the whole popover window out from Pip, or back again. Moving the window
+    /// keeps its rounded corners, arrow and shadow together.
+    private func animatePond(opening: Bool, completion: @escaping @MainActor () -> Void = {}) {
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
+            let window = pond.contentViewController?.view.window
+        else {
+            pond.contentViewController?.view.window?.alphaValue = 1
+            return completion()
+        }
+        let open = window.frame.origin
+        let nearPip = NSPoint(x: open.x + (panel.frame.midX > window.frame.midX ? 36 : -36), y: open.y)
+        if opening {
+            window.alphaValue = 0
+            window.setFrameOrigin(nearPip)
+        }
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = opening ? 0.28 : 0.2
+            context.timingFunction =
+                opening
+                ? CAMediaTimingFunction(controlPoints: 0.2, 0.9, 0.3, 1) : CAMediaTimingFunction(name: .easeIn)
+            window.animator().alphaValue = opening ? 1 : 0
+            window.animator().setFrame(
+                NSRect(origin: opening ? open : nearPip, size: window.frame.size), display: false)
+        } completionHandler: {
+            MainActor.assumeIsolated { completion() }
+        }
+    }
+
+    // Outside clicks and performClose ask first, so the pond can slide back before it closes.
+    func popoverShouldClose(_ popover: NSPopover) -> Bool {
+        guard pondClosing == nil else { return false }
+        let id = UUID()
+        pondClosing = id
+        animatePond(opening: false) { [weak self] in
+            guard let self, self.pondClosing == id else { return }
+            self.pond.close()
+        }
+        return false
     }
 
     func popoverDidShow(_ notification: Notification) {
@@ -339,6 +383,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
     }
 
     func popoverDidClose(_ notification: Notification) {
+        pondClosing = nil
         settleForFocus()
         stopWalking()
         updateBubble()

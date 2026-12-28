@@ -16,6 +16,11 @@
 
 ## Screenshots
 
+<p align="center">
+<img src="docs/images/pond-open.gif" width="360" alt="The pond panel sliding out beside Pip, then sliding back"><br>
+Click Pip to open the pond
+</p>
+
 | Pond | Wardrobe | Rest |
 | :---: | :---: | :---: |
 | <img src="docs/images/pond.png" width="250" alt="The pond panel with Pip, four daily habits, and Feed and Dress up buttons"> | <img src="docs/images/wardrobe.png" width="250" alt="Pip’s wardrobe with a cap, scarf and backpack"> | <img src="docs/images/rest.png" width="250" alt="Pip asleep in the shell by the pond at night"> |
