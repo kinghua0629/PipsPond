@@ -40,7 +40,7 @@ Rub Pip’s nose for good luck
 
 - **A desktop pet that stays out of the way.** Pip walks when idle, stops near the pointer and can be dragged anywhere.
 - **Focus sessions.** 25 minutes of focus, 5-minute breaks and a 15-minute break every fourth round, with the countdown in the menu bar.
-- **Small habits, small rewards.** Finish a focus session for a strawberry, and record walks to unlock a cap, scarf and backpack.
+- **Small habits, small rewards.** Each focus session earns Pip a fruit: a blueberry, a peach, a strawberry, then a watermelon to go with the long break. Record walks to unlock a cap, scarf and backpack.
 - **A nose to rub for luck.** Rub the pointer back and forth over Pip’s nose before an exam, or choose **Rub Pip’s Nose** in the menu bar. It’s a nod to the University of Maryland tradition of rubbing Testudo’s nose for good luck.
 - **No guilt.** There is no penalty for days away.
 - **Private.** No sign-in, network service or activity monitoring. Progress stays on your Mac.
@@ -70,7 +70,7 @@ Every push to `main` updates the [nightly prerelease](https://github.com/kinghua
 
 ## First minute
 
-Choose **Try a one-minute day** in Welcome. In the pond, start Focus, log a drink of water and record a walk. Each recorded walk unlocks one accessory until all three are available. After 10 seconds, a strawberry arrives and a break starts. Try Feed, Dress up and Rest. Wake Pip or click outside the panel to go back to your desktop. The menu bar turtle reopens Welcome.
+Choose **Try a one-minute day** in Welcome. In the pond, start Focus, log a drink of water and record a walk. Each recorded walk unlocks one accessory until all three are available. After 10 seconds, a blueberry arrives and a break starts. Try Feed, Dress up and Rest. Wake Pip or click outside the panel to go back to your desktop. The menu bar turtle reopens Welcome.
 
 Drag Pip to choose a study seat. Pip walks around the current display when idle, stops near the pointer, and sits at the saved seat during focus once the pond closes. Turn off **Desktop walks** in the menu bar to keep Pip in place. The app also respects Reduce Motion. Hover for water, focus and pond shortcuts. Without pressing, rub the pointer over Pip’s nose for good luck. Click Pip to open the pond. Use the menu bar to hide or quit. There is no sign-in, network service or login item.
 
@@ -98,7 +98,7 @@ Checks/RenderIcon.swift is a standalone development tool. It renders the same ve
 
 ## Authorship and challenge preparation
 
-This is a learning prototype. The student supplied the concept, interaction requirements, examples, color reference and design feedback. OpenAI Codex assisted with prototyping, including the Swift implementation, project setup, illustration code, UX copy, tests and build verification. Claude Code later implemented the pond’s opening and closing animation and the nose rub from the student’s ideas, including their Swift code, artwork, copy and checks. It also wrote the nightly build workflow, the DMG script and much of the documentation, and produced the README images. An AI-generated turtle sketch was explored for visual development. The current character and icon are a close redraw of the student-supplied Maryland terrapin mascot reference using Swift paths, omitting the letter mark. This adaptation needs a rights review before submission. The source logo file is not bundled. System frameworks and SF Symbols supply native controls and symbols.
+This is a learning prototype. The student supplied the concept, interaction requirements, examples, color reference and design feedback. OpenAI Codex assisted with prototyping, including the Swift implementation, project setup, illustration code, UX copy, tests and build verification. Claude Code later implemented the pond’s opening and closing animation, the nose rub and the extra fruit from the student’s ideas, including their Swift code, artwork, copy and checks. It also wrote the nightly build workflow, the DMG script and much of the documentation, and produced the README images. An AI-generated turtle sketch was explored for visual development. The current character and icon are a close redraw of the student-supplied Maryland terrapin mascot reference using Swift paths, omitting the letter mark. This adaptation needs a rights review before submission. The source logo file is not bundled. System frameworks and SF Symbols supply native controls and symbols.
 
 Before entering the Swift Student Challenge, develop and understand your own substantial contribution, verify rights for all included material, disclose all AI assistance accurately and write your own application responses. Review the current rules at https://developer.apple.com/swift-student-challenge/policy/.
 

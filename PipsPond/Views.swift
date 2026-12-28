@@ -64,7 +64,7 @@ struct PetView: View {
         let phase = reduce ? 0 : model.progress * .pi * 2
         Pip(
             mood: model.trick != nil ? .happy : model.pond.mood, asleep: model.pond.sleeping,
-            worn: model.pond.worn, trick: model.trick, progress: model.progress,
+            worn: model.pond.worn, trick: model.trick, snack: model.snack, progress: model.progress,
             seated: focus, restingFrame: focus, stridePhase: gait?.phase
         )
         .scaleEffect(x: gait?.facesLeft == true ? -1 : 1, y: 1)
@@ -91,11 +91,12 @@ struct PondPanel: View {
                     .help(model.generated ? "Generated on this Mac with Apple Intelligence" : "")
                 if closet { wardrobe } else { habits }
                 HStack(spacing: 10) {
+                    let fruit = model.pond.nextSnack ?? model.pond.nextReward
                     Button {
                         model.feed()
                     } label: {
                         HStack(spacing: 7) {
-                            Canvas { context, _ in Pen(g: context).moved(12, 12, scale: 0.32).berry() }
+                            Canvas { context, _ in Pen(g: context).moved(12, 12, scale: 0.32).fruit(fruit) }
                                 .frame(width: 24, height: 24)
                             Text("Feed")
                             Text("\(model.pond.berries)").monospacedDigit().font(
@@ -105,7 +106,7 @@ struct PondPanel: View {
                                 .white.opacity(0.25), in: Capsule())
                         }.frame(maxWidth: .infinity, minHeight: 30)
                     }.glassButton(primary: true).help(
-                        "Spend one strawberry. Finish a focus session to earn more.")
+                        "Give Pip a \(fruit.rawValue). Finish a focus session to earn more fruit.")
                     Button {
                         closet.toggle()
                     } label: {
@@ -201,7 +202,7 @@ struct PondPanel: View {
                     }.buttonStyle(Press())
                         .help(
                             habit == .focus
-                                ? "Focus for 25 minutes, then rest for 5. Every fourth break lasts 15 minutes. Demo uses seconds."
+                                ? "Focus for 25 minutes to earn a \(model.pond.nextReward.rawValue), then rest for 5. Every fourth break lasts 15 minutes. Demo uses seconds."
                                 : habit.hint)
                 }
             }.glassGroup()
@@ -213,7 +214,7 @@ struct PondPanel: View {
                 Button("Keep going", role: .cancel) {}
                 Button("End session", role: .destructive) { model.cancelFocus() }
             } message: {
-                Text("Only completed sessions earn a strawberry.")
+                Text("Only completed sessions earn fruit.")
             }
     }
 
@@ -305,7 +306,7 @@ struct HabitLabel: View {
     private var subtitle: String {
         if habit == .focus {
             if let remaining = model.remaining { return "\(remaining) · " + (model.onBreak ? "Skip" : "Stop") }
-            return model.demo != nil ? "10 sec · +1 berry" : "25 min · +1 berry"
+            return (model.demo != nil ? "10 sec" : "25 min") + " · " + model.pond.nextReward.rawValue.capitalized
         }
         if habit == .walk {
             return model.pond.nextItem.map { "Unlock \($0.rawValue.lowercased())" } ?? "Enjoy fresh air"
