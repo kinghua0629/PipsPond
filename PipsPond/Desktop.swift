@@ -26,6 +26,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
         contentRect: NSRect(x: 0, y: 0, width: 130, height: 46),
         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
     private var hovering = false
+    private var rub = Rub()
     private var hideTask: Task<Void, Never>?
     private let pond = NSPopover()
     private var pondClosing: UUID?
@@ -70,6 +71,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
             if down { self?.stopWalking() }
         }
         host.clicked = { [weak self] in self?.togglePond() }
+        host.pointed = { [weak self] point in self?.feelRub(at: point) }
         host.moved = { [weak self] end in
             guard let self else { return }
             if end {
@@ -138,6 +140,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
         }
         visibility = item("Show Pip", #selector(togglePet))
         _ = item("Open Pond", #selector(openPond))
+        _ = item("Rub Pip’s Nose", #selector(rubNose))
         roaming = item("Desktop walks", #selector(toggleWalks))
         roaming.state = defaults.bool(forKey: "disableWalks") ? .off : .on
         _ = item("Welcome", #selector(showWelcome))
@@ -308,6 +311,21 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
                 y: min(max(panel.frame.minY, area.minY), area.maxY - panel.frame.height)))
     }
 
+    private func feelRub(at point: CGPoint) {
+        guard !model.pond.sleeping, !manualMove else { return }
+        let nose = Pip.nose(in: panel.frame.size, facesLeft: gait.facesLeft, seated: focusing)
+        if rub.move(to: point, spot: nose, radius: 18, at: ProcessInfo.processInfo.systemUptime) {
+            model.rubNose()
+        }
+    }
+
+    // For anyone who can't, or would rather not, rub with the pointer.
+    @objc private func rubNose() {
+        if !panel.isVisible { showPet() }
+        stopWalking()
+        model.rubNose()
+    }
+
     private func togglePond() {
         if pond.isShown { pond.performClose(nil) } else { openPond() }
     }
@@ -448,12 +466,18 @@ final class DragHost: NSHostingView<PetView> {
         super.updateTrackingAreas()
         if let tracker { removeTrackingArea(tracker) }
         let area = NSTrackingArea(
-            rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .inVisibleRect], owner: self)
+            rect: bounds, options: [.activeAlways, .mouseEnteredAndExited, .mouseMoved, .inVisibleRect], owner: self)
         addTrackingArea(area)
         tracker = area
     }
     override func mouseEntered(with event: NSEvent) { hover?(true) }
     override func mouseExited(with event: NSEvent) { hover?(false) }
+    override func mouseMoved(with event: NSEvent) {
+        super.mouseMoved(with: event)
+        let p = convert(event.locationInWindow, from: nil)
+        pointed?(isFlipped ? p : CGPoint(x: p.x, y: bounds.height - p.y))
+    }
+    var pointed: ((CGPoint) -> Void)?
     var pressed: ((Bool) -> Void)?
     var clicked: (() -> Void)?
     var moved: ((Bool) -> Void)?

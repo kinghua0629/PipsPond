@@ -36,6 +36,7 @@ Click Pip to open the pond
 - **A desktop pet that stays out of the way.** Pip walks when idle, stops near the pointer and can be dragged anywhere.
 - **Focus sessions.** 25 minutes of focus, 5-minute breaks and a 15-minute break every fourth round, with the countdown in the menu bar.
 - **Small habits, small rewards.** Finish a focus session for a strawberry, and record walks to unlock a cap, scarf and backpack.
+- **A nose to rub for luck.** Rub the pointer back and forth over Pip’s nose before an exam, or choose **Rub Pip’s Nose** in the menu bar. It’s a nod to the University of Maryland tradition of rubbing Testudo’s nose for good luck.
 - **No guilt.** There is no penalty for days away.
 - **Private.** No sign-in, network service or activity monitoring. Progress stays on your Mac.
 - **Demo mode.** See a whole day in one minute without touching your regular progress.
@@ -73,14 +74,14 @@ Drag Pip to choose a study seat. Pip walks around the current display when idle,
 
 ## Source map
 
-- Desktop.swift owns AppKit panels and menu bar, dragging, screen bounds and visibility. Stroll.swift interpolates a path within the visible screen. Distance drives the arm swing and footfalls in Pip.swift. Automatic walks never count as user check-ins.
+- Desktop.swift owns AppKit panels and menu bar, dragging, screen bounds and visibility. Stroll.swift interpolates a path within the visible screen. Distance drives the arm swing and footfalls in Pip.swift. Rub.swift recognizes the pointer rubbing Pip’s nose. Automatic walks never count as user check-ins.
 - Pond.swift contains daily state, persistence, rewards and Pomodoro cycles. Companion.swift handles deadlines, temporary messages, animation and model availability.
 - Views.swift and Glass.swift define the welcome screen, pond and floating controls. Ink.swift, Campus.swift and Pip.swift draw the illustrations using SwiftUI Canvas.
 - To run the model checks from this folder, use the following commands.
 
 ```sh
 mkdir -p .build
-xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift Checks/PondChecks.swift -o .build/checks
+xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift PipsPond/Rub.swift Checks/PondChecks.swift -o .build/checks
 .build/checks
 ```
 
