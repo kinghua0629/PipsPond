@@ -18,6 +18,9 @@ xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift PipsPond/Rub.swift Checks
 # Regenerate the app icons after changing how Pip is drawn (overwrites the PNGs in AppIcon.appiconset)
 xcrun swiftc -parse-as-library $(ls PipsPond/*.swift | grep -v Desktop.swift) Checks/RenderIcon.swift -o .build/rendericon
 .build/rendericon
+
+# Pack a build into a DMG
+Scripts/make-dmg.sh ".build/Build/Products/Release/Pip's Pond.app" .build/Pips-Pond.dmg
 ```
 
 Run the model checks after changing `Pond.swift`, `Stroll.swift` or `Rub.swift`, and extend `Checks/PondChecks.swift` when their rules change.
@@ -25,6 +28,7 @@ Run the model checks after changing `Pond.swift`, `Stroll.swift` or `Rub.swift`,
 ## Constraints
 
 - **Stay offline.** The app is sandboxed with no network entitlement. Don't add networking, analytics, sign-in or packages.
+- **Apple silicon only.** The project sets `ARCHS = arm64`. Intel Macs aren't supported.
 - **Support macOS 14.** Liquid Glass and Foundation Models need macOS 26, so keep them behind `#available` with a fallback. Use the helpers in `Glass.swift` (`pondGlass`, `glassGroup`, `glassButton`) instead of calling `glassEffect` directly.
 - **Respect Reduce Motion** in every animation. Views read `accessibilityReduceMotion`; `Desktop.swift` checks `NSWorkspace`.
 - **Keep it gentle.** No penalties for days away, and automatic walks never count as a user's check-in.
