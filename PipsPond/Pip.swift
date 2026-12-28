@@ -7,6 +7,7 @@ struct Pip: View {
     var asleep = false
     var worn: Set<Accessory> = []
     var trick: Trick?
+    var snack = Fruit.strawberry
     var progress: CGFloat = 0
     var seated = false
     var restingFrame = false
@@ -55,7 +56,8 @@ struct Pip: View {
                         wave: trick == .wave ? bounce : 0, wiggle: action,
                         bite: trick == .snack ? bounce : 0, step: step, lift: lift, seated: seated)
                     if trick == .snack && progress < 0.75 {
-                        shell.moved(45, 72 - bounce * (seated ? 97 : 119), scale: 0.9 - bounce * 0.44).berry()
+                        shell.moved(45, 72 - bounce * (seated ? 97 : 119), scale: 0.9 - bounce * 0.44)
+                            .fruit(snack)
                     }
                     if trick == .luck {
                         // Reduce Motion shows the shine without the pulse.
@@ -352,7 +354,61 @@ extension Pen {
         }
     }
 
-    func berry() {
+    // Every fruit fills about the same 64-unit square, so they swap without moving.
+    func fruit(_ kind: Fruit) {
+        switch kind {
+        case .blueberry: blueberry()
+        case .peach: peach()
+        case .strawberry: strawberry()
+        case .watermelon: watermelon()
+        }
+    }
+
+    private func blueberry() {
+        moved(20, -24, angle: 58).oval(0, 0, 7, 14, Color(0x6CC472), 3)
+        oval(0, 3, 30, 29, Color(0x5B7BD5), 4)
+        curve(Color(0xA9BFF5), 5, pt(-19, 7), pt(-19, 17), pt(-10, 22))
+        let crown = moved(0, -8)
+        crown.shape(pt(0, -13), Color(0x34498F), 3) { s in
+            for i in 1..<10 {
+                let angle = Double(i) * .pi / 5
+                let radius: CGFloat = i % 2 == 0 ? 13 : 7
+                s.l(sin(angle) * radius, -cos(angle) * radius)
+            }
+        }
+    }
+
+    private func peach() {
+        shape(pt(0, -18), Color(0xFFA978), 4) { s in
+            s.c(-14, -31, -33, -19, -31, 4)
+            s.c(-30, 22, -13, 31, 0, 33)
+            s.c(13, 31, 30, 22, 31, 4)
+            s.c(33, -19, 14, -31, 0, -18)
+        }
+        oval(16, 7, 9, 12, Color(0xFF7F6B).opacity(0.6))
+        curve(Color(0xC95F4B), 3, pt(0, -17), pt(-11, 0), pt(-3, 17))
+        curve(Color(0xFFD9B8), 4.5, pt(-22, 2), pt(-22, -10), pt(-14, -14))
+        curve(.pine, 4, pt(0, -18), pt(0, -26), pt(3, -31))
+        moved(14, -26, angle: 68).oval(0, 0, 6, 13, Color(0x6CC472), 3)
+    }
+
+    private func watermelon() {
+        let slice = moved(0, -3, angle: -10)
+        slice.shape(pt(-33, -13), Color(0x55B36A), 4) { s in
+            s.c(-31, 38, 31, 38, 33, -13)
+        }
+        slice.shape(pt(-26, -11), Color(0xE9F7C8)) { s in
+            s.c(-24, 29, 24, 29, 26, -11)
+        }
+        slice.shape(pt(-22, -11), Color(0xFF665E)) { s in
+            s.c(-20, 22, 20, 22, 22, -11)
+        }
+        for (x, y) in [(-11, -3), (0, 6), (11, -3)] as [(CGFloat, CGFloat)] {
+            slice.oval(x, y, 2.4, 3.6, .pine)
+        }
+    }
+
+    private func strawberry() {
         shape(pt(-29, -9), Color(0xFF665E), 4) { s in
             s.c(-32, -33, 30, -34, 30, -9)
             s.c(27, 12, 10, 33, 0, 33)

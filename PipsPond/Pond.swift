@@ -9,7 +9,7 @@ enum Habit: String, CaseIterable, Codable {
     var hint: String {
         switch self {
         case .water: "Send Pip for a swim"
-        case .focus: "Earn a strawberry"
+        case .focus: "Earn some fruit"
         case .walk: "Unlock an accessory"
         case .rest: "Tuck Pip in"
         }
@@ -22,13 +22,31 @@ enum Accessory: String, CaseIterable, Codable {
     case backpack = "Backpack"
 }
 
+/// In the order a focus cycle earns them, so the watermelon comes with the long break.
+enum Fruit: String, CaseIterable, Codable {
+    case blueberry, peach, strawberry, watermelon
+
+    var thanks: String {
+        switch self {
+        case .blueberry: "Tiny, but so sweet!"
+        case .peach: "Soft and juicy. Thank you!"
+        case .strawberry: "Mmm, my favorite!"
+        case .watermelon: "So fresh and crunchy!"
+        }
+    }
+}
+
 enum Mood { case calm, happy, sleepy }
 
 struct Pond: Codable, Equatable {
     var day = 1
     var lastDate: Date
     var today: Set<Habit> = []
+    /// How much fruit is left, of any kind.
     var berries = 1
+    /// Earned fruit, newest last. Any fruit counted in `berries` but not listed here is a
+    /// strawberry, which covers the first one and saves from before there were other kinds.
+    var basket: [Fruit]?
     var wardrobe: Set<Accessory> = []
     var worn: Set<Accessory> = []
     var sleeping = false
@@ -37,7 +55,7 @@ struct Pond: Codable, Equatable {
     var breakEnd: Date?
     var rounds = 0
 
-    // A cycle ends with a longer break. A late wake-up must never grant an extra berry.
+    // A cycle ends with a longer break. A late wake-up must never grant extra fruit.
     mutating func completeFocus(at now: Date, demo: Bool = false) -> Bool {
         guard let end = focusEnd, now >= end else { return false }
         focusEnd = nil
@@ -56,6 +74,12 @@ struct Pond: Codable, Equatable {
     var nextItem: Accessory? {
         Accessory.allCases.first { !wardrobe.contains($0) }
     }
+
+    /// What the next completed focus session earns.
+    var nextReward: Fruit { Fruit.allCases[rounds % Fruit.allCases.count] }
+
+    /// What Pip eats next. The newest fruit goes first.
+    var nextSnack: Fruit? { berries > 0 ? basket?.last ?? .strawberry : nil }
 
     mutating func advance(days: Int) {
         guard days > 0 else { return }
@@ -84,8 +108,10 @@ struct Pond: Codable, Equatable {
         case .water:
             return "A splash for every sip!"
         case .focus:
+            let fruit = nextReward
             berries += 1
-            return "You earned a strawberry!"
+            basket = (basket ?? []) + [fruit]
+            return "You earned a \(fruit.rawValue)!"
         case .walk:
             if let item = nextItem {
                 wardrobe.insert(item)
@@ -100,11 +126,12 @@ struct Pond: Codable, Equatable {
     }
 
     @discardableResult
-    mutating func feed() -> Bool {
-        guard berries > 0 else { return false }
+    mutating func feed() -> Fruit? {
+        guard let fruit = nextSnack else { return nil }
         berries -= 1
+        _ = basket?.popLast()
         sleeping = false
-        return true
+        return fruit
     }
 
     mutating func toggle(_ item: Accessory) {

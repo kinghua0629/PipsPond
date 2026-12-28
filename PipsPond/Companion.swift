@@ -44,6 +44,7 @@ final class Companion {
     private(set) var now = Date.now
     private(set) var message: String?
     private(set) var trick: Trick?
+    private(set) var snack = Fruit.strawberry
     private(set) var progress: CGFloat = 0
     private(set) var generated = false
     @ObservationIgnored private var animation: Task<Void, Never>?
@@ -193,12 +194,13 @@ final class Companion {
 
     func feed() {
         tick()
-        if pond.feed() {
-            say("Mmm, my favorite!")
+        if let fruit = pond.feed() {
+            snack = fruit
+            say(fruit.thanks)
             perform(.snack)
             commit()
         } else {
-            say("Finish a focus session for a berry.")
+            say("Finish a focus session for a \(pond.nextReward.rawValue).")
         }
     }
 

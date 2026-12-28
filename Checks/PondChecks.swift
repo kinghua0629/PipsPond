@@ -10,7 +10,7 @@ import Foundation
         precondition(demo.hour(at: t + 60) == 7 && demo.hour(at: t + 30) == 19)
 
         var pet = Pond(lastDate: t)
-        precondition(pet.mood == .calm && pet.feed() && !pet.feed())
+        precondition(pet.mood == .calm && pet.feed() == .strawberry && pet.feed() == nil)
         pet.toggle(.cap)
         precondition(pet.worn.isEmpty)
         for item in Accessory.allCases {
@@ -45,6 +45,22 @@ import Foundation
             precondition(pet.breakEnd == end + (round == 4 ? 900 : 300))
             pet.breakEnd = nil
         }
+        // One of each fruit per cycle, with the watermelon on the long break. The newest is eaten first.
+        let earned: [Fruit] = [.blueberry, .peach, .strawberry, .watermelon, .blueberry]
+        precondition(pet.basket == earned && pet.nextReward == .peach)
+        var hungry = pet
+        for fruit in earned.reversed() { precondition(hungry.feed() == fruit) }
+        precondition(hungry.feed() == nil && hungry.berries == 0)
+        // Saves from before there were other fruits keep their strawberries.
+        var old = try! JSONSerialization.jsonObject(with: JSONEncoder().encode(pet)) as! [String: Any]
+        old["basket"] = nil
+        old["berries"] = 2
+        defaults.set(try! JSONSerialization.data(withJSONObject: old), forKey: Pond.saveKey)
+        var kept = Pond.load(from: defaults, now: t)
+        precondition(kept.berries == 2 && kept.wardrobe.count == 3 && kept.nextSnack == .strawberry)
+        kept.record(.focus)
+        precondition(kept.feed() == .peach && kept.feed() == .strawberry && kept.feed() == .strawberry)
+        precondition(kept.feed() == nil)
         precondition(pet.rounds == 1 && pet.today.count == 4)
         pet.advance(days: 3)
         precondition(pet.today.isEmpty && pet.berries == 5 && pet.mood == .sleepy)
