@@ -46,4 +46,5 @@ Run the model checks after changing `Pond.swift` or `Stroll.swift`, and extend `
 - UI copy, code comments and documentation are in English. Copy is short, warm and never scolding.
 - README images live in `docs/images/`. Update them when the UI they show changes.
 - Keep the README's authorship section accurate, including its AI assistance and mascot rights notes.
+- `.github/workflows/nightly.yml` builds pull requests and publishes every push to `main` as the `nightly` prerelease.
 - Changes go through a branch and a pull request, squash-merged into `main`.
