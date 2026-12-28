@@ -1,6 +1,53 @@
+<div align="center">
+
+<img src="PipsPond/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png" width="128" alt="Pip’s Pond app icon">
+
 # Pip’s Pond
 
-An offline macOS study companion. Open PipsPond.xcodeproj in Xcode 27 or later, select the PipsPond scheme and My Mac, then run. This prototype targets macOS 14 and later. The native Liquid Glass treatment and optional Foundation Models prompts require macOS 26 or later.
+**An offline macOS study companion.** Pip the terrapin strolls around your desktop, sits with you while you focus and reminds you to take breaks.
+
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-22755A)
+![SwiftUI + AppKit](https://img.shields.io/badge/SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white)
+![Works offline](https://img.shields.io/badge/network-none-43B59A)
+
+<img src="docs/images/pip-walk.gif" width="440" alt="Pip the terrapin walking right, turning around and walking back">
+
+</div>
+
+## Screenshots
+
+| Pond | Wardrobe | Rest |
+| :---: | :---: | :---: |
+| <img src="docs/images/pond.png" width="250" alt="The pond panel with Pip, four daily habits, and Feed and Dress up buttons"> | <img src="docs/images/wardrobe.png" width="250" alt="Pip’s wardrobe with a cap, scarf and backpack"> | <img src="docs/images/rest.png" width="250" alt="Pip asleep in the shell by the pond at night"> |
+| Track four small habits | Dress Pip up with what you unlock | Tuck Pip in for the night |
+
+| Welcome | Focus session |
+| :---: | :---: |
+| <img src="docs/images/welcome.png" width="250" alt="Welcome window with buttons to bring Pip to the desktop or try a one-minute day"> | <img src="docs/images/focus.png" width="364" alt="Pip sitting beneath a focus countdown, with the quick controls below"> |
+| Start for real or try a demo day | Pip sits with you until the timer ends |
+
+## Features
+
+- **A desktop pet that stays out of the way.** Pip walks when idle, stops near the pointer and can be dragged anywhere.
+- **Focus sessions.** 25 minutes of focus, 5-minute breaks and a 15-minute break every fourth round, with the countdown in the menu bar.
+- **Small habits, small rewards.** Finish a focus session for a strawberry, and record walks to unlock a cap, scarf and backpack.
+- **No guilt.** There is no penalty for days away.
+- **Private.** No sign-in, network service or activity monitoring. Progress stays on your Mac.
+- **Demo mode.** See a whole day in one minute without touching your regular progress.
+
+## Getting started
+
+You need Xcode 27 or later and macOS 14 or later. The native Liquid Glass treatment and optional Foundation Models prompts require macOS 26 or later.
+
+1. Clone the repository and open the project.
+
+   ```sh
+   git clone https://github.com/kinghua0629/PipsPond.git
+   cd PipsPond
+   open PipsPond.xcodeproj
+   ```
+
+2. Select the **PipsPond** scheme and **My Mac**, then run.
 
 ## First minute
 
