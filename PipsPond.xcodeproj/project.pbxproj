@@ -1,0 +1,91 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 77;
+  objects = {
+    AA0000000000000000000001 = {
+      isa = PBXProject;
+      attributes = { LastUpgradeCheck = 2700; BuildIndependentTargetsInParallel = 1; };
+      buildConfigurationList = AA0000000000000000000002;
+      developmentRegion = en;
+      knownRegions = (en, Base);
+      mainGroup = AA0000000000000000000003;
+      productRefGroup = AA0000000000000000000004;
+      preferredProjectObjectVersion = 77;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (AA0000000000000000000005);
+    };
+    AA0000000000000000000003 = { isa = PBXGroup; children = (AA0000000000000000000006, AA0000000000000000000004); sourceTree = "<group>"; };
+    AA0000000000000000000004 = { isa = PBXGroup; children = (AA0000000000000000000007); name = Products; sourceTree = "<group>"; };
+    AA0000000000000000000006 = { isa = PBXFileSystemSynchronizedRootGroup; path = PipsPond; sourceTree = "<group>"; };
+    AA0000000000000000000007 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = "Pip's Pond.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+    AA0000000000000000000005 = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = AA0000000000000000000008;
+      buildPhases = (AA0000000000000000000009, AA000000000000000000000A, AA000000000000000000000B);
+      buildRules = ();
+      dependencies = ();
+      fileSystemSynchronizedGroups = (AA0000000000000000000006);
+      name = PipsPond;
+      productName = "Pip's Pond";
+      productReference = AA0000000000000000000007;
+      productType = "com.apple.product-type.application";
+    };
+    AA0000000000000000000009 = { isa = PBXSourcesBuildPhase; files = (); };
+    AA000000000000000000000A = { isa = PBXFrameworksBuildPhase; files = (); };
+    AA000000000000000000000B = { isa = PBXResourcesBuildPhase; files = (); };
+    AA0000000000000000000002 = { isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000010, AA0000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    AA0000000000000000000008 = { isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000012, AA0000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    AA0000000000000000000010 = { isa = XCBuildConfiguration; buildSettings = { SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; }; name = Debug; };
+    AA0000000000000000000011 = { isa = XCBuildConfiguration; buildSettings = { SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
+    AA0000000000000000000012 = {
+      isa = XCBuildConfiguration;
+      name = Debug;
+      buildSettings = {
+        PRODUCT_NAME = "Pip's Pond";
+        PRODUCT_BUNDLE_IDENTIFIER = "local.pipspond.mac";
+        MARKETING_VERSION = 1.0;
+        CURRENT_PROJECT_VERSION = 1;
+        SDKROOT = macosx;
+        MACOSX_DEPLOYMENT_TARGET = 14.0;
+        SWIFT_VERSION = 6.0;
+        GENERATE_INFOPLIST_FILE = YES;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        ALWAYS_SEARCH_USER_PATHS = NO;
+        INFOPLIST_KEY_LSUIElement = YES;
+        INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+        ENABLE_APP_SANDBOX = YES;
+        ENABLE_HARDENED_RUNTIME = YES;
+        CODE_SIGN_IDENTITY = "-";
+        CODE_SIGN_STYLE = Automatic;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+      };
+    };
+    AA0000000000000000000013 = {
+      isa = XCBuildConfiguration;
+      name = Release;
+      buildSettings = {
+        PRODUCT_NAME = "Pip's Pond";
+        PRODUCT_BUNDLE_IDENTIFIER = "local.pipspond.mac";
+        MARKETING_VERSION = 1.0;
+        CURRENT_PROJECT_VERSION = 1;
+        SDKROOT = macosx;
+        MACOSX_DEPLOYMENT_TARGET = 14.0;
+        SWIFT_VERSION = 6.0;
+        GENERATE_INFOPLIST_FILE = YES;
+        ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+        ALWAYS_SEARCH_USER_PATHS = NO;
+        INFOPLIST_KEY_LSUIElement = YES;
+        INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+        ENABLE_APP_SANDBOX = YES;
+        ENABLE_HARDENED_RUNTIME = YES;
+        CODE_SIGN_IDENTITY = "-";
+        CODE_SIGN_STYLE = Automatic;
+        LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+      };
+    };
+  };
+  rootObject = AA0000000000000000000001;
+}
