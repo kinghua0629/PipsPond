@@ -12,7 +12,7 @@ xcodebuild -project PipsPond.xcodeproj -scheme PipsPond -configuration Release -
 
 # Model checks (there is no XCTest target)
 mkdir -p .build
-xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift Checks/PondChecks.swift -o .build/checks
+xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift PipsPond/Rub.swift Checks/PondChecks.swift -o .build/checks
 .build/checks
 
 # Regenerate the app icons after changing how Pip is drawn (overwrites the PNGs in AppIcon.appiconset)
@@ -20,7 +20,7 @@ xcrun swiftc -parse-as-library $(ls PipsPond/*.swift | grep -v Desktop.swift) Ch
 .build/rendericon
 ```
 
-Run the model checks after changing `Pond.swift` or `Stroll.swift`, and extend `Checks/PondChecks.swift` when their rules change.
+Run the model checks after changing `Pond.swift`, `Stroll.swift` or `Rub.swift`, and extend `Checks/PondChecks.swift` when their rules change.
 
 ## Constraints
 
@@ -32,10 +32,11 @@ Run the model checks after changing `Pond.swift` or `Stroll.swift`, and extend `
 
 ## Things to know
 
-- `Pond.swift` and `Stroll.swift` must build without SwiftUI or AppKit, because the checks compile them on their own.
+- `Pond.swift`, `Stroll.swift` and `Rub.swift` must build without SwiftUI or AppKit, because the checks compile them on their own.
 - `Desktop.swift` and each file in `Checks/` have their own `@main`, so never compile two of them together.
 - `PipsPond/` is a synchronized folder in the Xcode project. New files there join the target without editing `project.pbxproj`.
 - Progress is a JSON-encoded `Pond` in UserDefaults under `pond.v1`. If it fails to decode, the user silently starts over, so new stored properties must be optional or decoded with a default. Demo mode is never saved.
+- `Pip.nose(in:facesLeft:seated:)` gives the spot to rub. Update `Pip.nose` if the head is redrawn.
 - Pip is drawn in code (`Pip.swift`, using the `Pen` type in `Ink.swift`). There are no image assets besides the icons.
 - `NSPopover`'s built-in animation is off because it opens over Pip and then jumps aside. `animatePond` in `Desktop.swift` moves the whole window instead, so the corners, arrow and shadow stay together. `popoverShouldClose` delays closing until the animation ends; use `pond.close()` when the pond must close at once.
 - `ImageRenderer` leaves out buttons, toggles and glass. Take README screenshots from real windows.

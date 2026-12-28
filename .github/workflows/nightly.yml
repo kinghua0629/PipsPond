@@ -32,7 +32,7 @@ jobs:
       - name: Run model checks
         run: |
           mkdir -p .build
-          xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift Checks/PondChecks.swift -o .build/checks
+          xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift PipsPond/Rub.swift Checks/PondChecks.swift -o .build/checks
           .build/checks
 
       - name: Build

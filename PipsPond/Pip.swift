@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum Trick { case swim, snack, wave }
+enum Trick { case swim, snack, wave, luck }
 
 struct Pip: View {
     var mood: Mood = .calm
@@ -12,6 +12,18 @@ struct Pip: View {
     var restingFrame = false
     var stridePhase: CGFloat?
     @Environment(\.accessibilityReduceMotion) private var reduce
+
+    // Measured from the middle of the 236-unit drawing, facing right.
+    private static let nose = pt(66, -71)
+    private static let seatDrop: CGFloat = 21
+
+    /// Where Pip's nose is in a view of the given size, from the top left.
+    static func nose(in size: CGSize, facesLeft: Bool, seated: Bool) -> CGPoint {
+        let s = min(size.width, size.height) / 236
+        return pt(
+            size.width / 2 + nose.x * s * (facesLeft ? -1 : 1),
+            size.height / 2 + (nose.y + (seated ? seatDrop : 0)) * s)
+    }
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1 / 12, paused: reduce || restingFrame)) { frame in
@@ -44,6 +56,11 @@ struct Pip: View {
                         bite: trick == .snack ? bounce : 0, step: step, lift: lift, seated: seated)
                     if trick == .snack && progress < 0.75 {
                         shell.moved(45, 72 - bounce * (seated ? 97 : 119), scale: 0.9 - bounce * 0.44).berry()
+                    }
+                    if trick == .luck {
+                        // Reduce Motion shows the shine without the pulse.
+                        shell.moved(Self.nose.x, Self.nose.y + (seated ? Self.seatDrop : 0))
+                            .luckyShine(reduce ? 0.8 : bounce, turn: reduce ? 0 : progress * 40)
                     }
                     if trick == .swim {
                         shell.oval(0, 87, 104, 12, Color(0xB6F9F0).opacity(0.9))
@@ -324,6 +341,15 @@ extension Pen {
         box(-29, -32, 57, 30, 10, honey, 4)
         box(-19, 7, 38, 21, 6, Color(0xFFD379), 3)
         box(-5, -11, 10, 15, 3, Color(0xA65539), 3)
+    }
+
+    func luckyShine(_ amount: CGFloat, turn: Double) {
+        oval(0, 0, 15 * amount, 13 * amount, honey.opacity(0.45))
+        oval(-1, -2, 7 * amount, 5 * amount, .white.opacity(0.8))
+        let stars: [(CGFloat, CGFloat, CGFloat)] = [(30, -20, 13), (33, 13, 9), (4, -34, 10), (-22, -27, 7)]
+        for (x, y, radius) in stars {
+            moved(x * (0.6 + 0.4 * amount), y * (0.6 + 0.4 * amount), angle: turn).shine(0, 0, radius * amount, honey)
+        }
     }
 
     func berry() {

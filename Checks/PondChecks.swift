@@ -75,6 +75,24 @@ import Foundation
                 }
             }
         }
-        print("Pond and stroll checks passed")
+        // Feed the pointer 1/60 second apart and count how often rubbing is recognized.
+        func rubs(_ points: [CGPoint], gap: Double = 1.0 / 60) -> Int {
+            var rub = Rub()
+            return points.enumerated().filter {
+                rub.move(to: $1, spot: .zero, radius: 18, at: 100 + Double($0) * gap)
+            }.count
+        }
+        let across = stride(from: -60.0, through: 60, by: 4).map { CGPoint(x: $0, y: 2) }
+        let back = Array(across.reversed())
+        precondition(rubs(across) == 0 && rubs(across + back) == 0)
+        precondition(rubs(across + back + across + back + across) == 1)
+        let small = (0..<60).map { CGPoint(x: 8 * sin(Double($0) / 3), y: 0) }
+        precondition(rubs(small) >= 1 && rubs(small, gap: 1) == 0)
+        let circles = (0..<90).map { CGPoint(x: 10 * cos(Double($0) / 5), y: 10 * sin(Double($0) / 5)) }
+        precondition(rubs(circles) >= 1)
+        precondition(rubs(small.map { CGPoint(x: $0.x + 40, y: 0) }) == 0)
+        let jitter = (0..<200).map { CGPoint(x: $0 % 2, y: 0) }
+        precondition(rubs(jitter) == 0)
+        print("Pond, stroll and rub checks passed")
     }
 }

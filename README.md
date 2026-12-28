@@ -21,6 +21,11 @@
 Click Pip to open the pond
 </p>
 
+<p align="center">
+<img src="docs/images/nose-rub.gif" width="300" alt="A pointer rubbing Pip’s nose until it shines gold, with sparkles and a good luck message"><br>
+Rub Pip’s nose for good luck
+</p>
+
 | Pond | Wardrobe | Rest |
 | :---: | :---: | :---: |
 | <img src="docs/images/pond.png" width="250" alt="The pond panel with Pip, four daily habits, and Feed and Dress up buttons"> | <img src="docs/images/wardrobe.png" width="250" alt="Pip’s wardrobe with a cap, scarf and backpack"> | <img src="docs/images/rest.png" width="250" alt="Pip asleep in the shell by the pond at night"> |
@@ -36,6 +41,7 @@ Click Pip to open the pond
 - **A desktop pet that stays out of the way.** Pip walks when idle, stops near the pointer and can be dragged anywhere.
 - **Focus sessions.** 25 minutes of focus, 5-minute breaks and a 15-minute break every fourth round, with the countdown in the menu bar.
 - **Small habits, small rewards.** Finish a focus session for a strawberry, and record walks to unlock a cap, scarf and backpack.
+- **A nose to rub for luck.** Rub the pointer back and forth over Pip’s nose before an exam, or choose **Rub Pip’s Nose** in the menu bar. It’s a nod to the University of Maryland tradition of rubbing Testudo’s nose for good luck.
 - **No guilt.** There is no penalty for days away.
 - **Private.** No sign-in, network service or activity monitoring. Progress stays on your Mac.
 - **Demo mode.** See a whole day in one minute without touching your regular progress.
@@ -62,7 +68,7 @@ Every push to `main` updates the [nightly prerelease](https://github.com/kinghua
 
 Choose **Try a one-minute day** in Welcome. In the pond, start Focus, log a drink of water and record a walk. Each recorded walk unlocks one accessory until all three are available. After 10 seconds, a strawberry arrives and a break starts. Try Feed, Dress up and Rest. Wake Pip or click outside the panel to go back to your desktop. The menu bar turtle reopens Welcome.
 
-Drag Pip to choose a study seat. Pip walks around the current display when idle, stops near the pointer, and sits at the saved seat during focus once the pond closes. Turn off **Desktop walks** in the menu bar to keep Pip in place. The app also respects Reduce Motion. Hover for water, focus and pond shortcuts. Click Pip to open the pond. Use the menu bar to hide or quit. There is no sign-in, network service or login item.
+Drag Pip to choose a study seat. Pip walks around the current display when idle, stops near the pointer, and sits at the saved seat during focus once the pond closes. Turn off **Desktop walks** in the menu bar to keep Pip in place. The app also respects Reduce Motion. Hover for water, focus and pond shortcuts. Without pressing, rub the pointer over Pip’s nose for good luck. Click Pip to open the pond. Use the menu bar to hide or quit. There is no sign-in, network service or login item.
 
 ## Time and data
 
@@ -73,14 +79,14 @@ Drag Pip to choose a study seat. Pip walks around the current display when idle,
 
 ## Source map
 
-- Desktop.swift owns AppKit panels and menu bar, dragging, screen bounds and visibility. Stroll.swift interpolates a path within the visible screen. Distance drives the arm swing and footfalls in Pip.swift. Automatic walks never count as user check-ins.
+- Desktop.swift owns AppKit panels and menu bar, dragging, screen bounds and visibility. Stroll.swift interpolates a path within the visible screen. Distance drives the arm swing and footfalls in Pip.swift. Rub.swift recognizes the pointer rubbing Pip’s nose. Automatic walks never count as user check-ins.
 - Pond.swift contains daily state, persistence, rewards and Pomodoro cycles. Companion.swift handles deadlines, temporary messages, animation and model availability.
 - Views.swift and Glass.swift define the welcome screen, pond and floating controls. Ink.swift, Campus.swift and Pip.swift draw the illustrations using SwiftUI Canvas.
 - To run the model checks from this folder, use the following commands.
 
 ```sh
 mkdir -p .build
-xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift Checks/PondChecks.swift -o .build/checks
+xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift PipsPond/Rub.swift Checks/PondChecks.swift -o .build/checks
 .build/checks
 ```
 

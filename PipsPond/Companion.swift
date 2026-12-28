@@ -210,6 +210,24 @@ final class Companion {
         commit()
     }
 
+    static let luckyLines = [
+        "Good luck today!",
+        "A little luck for you.",
+        "Good luck! I’m rooting for you.",
+    ]
+
+    /// Rubbing the nose is only for luck. It never counts as a habit.
+    func rubNose() {
+        guard trick != .luck else { return }
+        if pond.sleeping {
+            say("Zzz… find me after my nap.")
+        } else {
+            say(pond.focusEnd == nil ? Self.luckyLines.randomElement()! : "Good luck with this one!")
+            perform(.luck)
+        }
+        didUpdate?()
+    }
+
     func wake() {
         pond.sleeping = false
         say("Hello again!")
@@ -236,7 +254,7 @@ final class Companion {
         progress = 0
         guard let action else { return }
         animation = Task {
-            let frames = action == .swim ? 66 : 28
+            let frames = action == .swim ? 66 : action == .luck ? 44 : 28
             for i in 1...frames {
                 try? await Task.sleep(for: .milliseconds(40))
                 guard !Task.isCancelled else { return }
