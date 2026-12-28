@@ -48,7 +48,7 @@ Rub Pip’s nose for good luck
 
 ## Getting started
 
-You need Xcode 27 or later and macOS 14 or later. The native Liquid Glass treatment and optional Foundation Models prompts require macOS 26 or later.
+You need a Mac with Apple silicon, macOS 14 or later, and Xcode 27 or later. The native Liquid Glass treatment and optional Foundation Models prompts require macOS 26 or later.
 
 1. Clone the repository and open the project.
 
@@ -62,7 +62,7 @@ You need Xcode 27 or later and macOS 14 or later. The native Liquid Glass treatm
 
 ### Nightly builds
 
-Every push to `main` updates the [nightly prerelease](https://github.com/kinghua0629/PipsPond/releases/tag/nightly). Download `Pips-Pond-nightly.zip`, unzip it and move the app to Applications. Nightlies aren't notarized, so if macOS blocks the app, open **System Settings > Privacy & Security** and choose **Open Anyway**.
+Every push to `main` updates the [nightly prerelease](https://github.com/kinghua0629/PipsPond/releases/tag/nightly). Download `Pips-Pond-nightly.dmg`, open it and drag the app to Applications. A ZIP is there too. Both need a Mac with Apple silicon. Nightlies aren't notarized, so if macOS blocks the app, open **System Settings > Privacy & Security** and choose **Open Anyway**.
 
 ## First minute
 

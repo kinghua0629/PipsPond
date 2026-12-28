@@ -24,6 +24,7 @@ jobs:
       contents: write
     env:
       ZIP: Pips-Pond-nightly.zip
+      DMG: Pips-Pond-nightly.dmg
     steps:
       - uses: actions/checkout@v7
         with:
@@ -48,6 +49,7 @@ jobs:
           codesign --verify --strict "$app"
           lipo -archs "$app/Contents/MacOS/Pip's Pond"
           ditto -c -k --keepParent "$app" "$ZIP"
+          Scripts/make-dmg.sh "$app" "$DMG"
 
       - name: Publish nightly
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -56,18 +58,21 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           {
-            echo "Automatic build $GITHUB_RUN_NUMBER of $GITHUB_SHA. It may be unstable."
+            echo "Automatic build $GITHUB_RUN_NUMBER of $GITHUB_SHA. It may be unstable. It needs a Mac with Apple silicon."
             echo
             echo "This build isn't notarized. If macOS blocks it, open **System Settings > Privacy & Security** and choose **Open Anyway**."
             echo
-            echo "SHA-256: \`$(shasum -a 256 "$ZIP" | cut -d ' ' -f 1)\`"
+            echo "SHA-256:"
+            echo '```'
+            shasum -a 256 "$DMG" "$ZIP"
+            echo '```'
           } > notes.md
           title="Nightly $(date -u +%Y-%m-%d) (${GITHUB_SHA::7})"
           if gh release view nightly > /dev/null 2>&1; then
-            gh release upload nightly "$ZIP" --clobber
+            gh release upload nightly "$DMG" "$ZIP" --clobber
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true > /dev/null
             gh release edit nightly --title "$title" --notes-file notes.md --prerelease
           else
-            gh release create nightly "$ZIP" --target "$GITHUB_SHA" --title "$title" \
+            gh release create nightly "$DMG" "$ZIP" --target "$GITHUB_SHA" --title "$title" \
               --notes-file notes.md --prerelease --latest=false
           fi
