@@ -51,11 +51,15 @@ struct Welcome: View {
 final class DesktopGait {
     var phase: CGFloat?
     var facesLeft = false
+    // A hidden window keeps its views, and they would go on animating.
+    var petVisible = true
+    var pondVisible = true
 }
 
 struct PetView: View {
     let model: Companion
     var gait: DesktopGait?
+    var visible = true
     @Environment(\.accessibilityReduceMotion) var reduce
 
     var body: some View {
@@ -65,7 +69,8 @@ struct PetView: View {
         Pip(
             mood: model.trick != nil ? .happy : model.pond.mood, asleep: model.pond.sleeping,
             worn: model.pond.worn, trick: model.trick, snack: model.snack, progress: model.progress,
-            seated: focus, restingFrame: focus, stridePhase: gait?.phase
+            seated: focus, restingFrame: focus || gait?.pondVisible == true, stridePhase: gait?.phase,
+            visible: visible && gait?.petVisible != false
         )
         .scaleEffect(x: gait?.facesLeft == true ? -1 : 1, y: 1)
         .offset(x: swimming ? sin(phase) * 9 : 0, y: swimming ? sin(phase * 2) * 4 : 0)
@@ -75,6 +80,7 @@ struct PetView: View {
 
 struct PondPanel: View {
     let model: Companion
+    var gait: DesktopGait?
     @State private var closet = false
     @State private var confirmStop = false
     @Environment(\.accessibilityReduceMotion) var reduce
@@ -150,7 +156,7 @@ struct PondPanel: View {
         let phase = model.progress * .pi * 2
         return ZStack(alignment: .top) {
             Campus(light: model.light)
-            PetView(model: model).frame(width: 174, height: 174)
+            PetView(model: model, visible: gait?.pondVisible ?? true).frame(width: 174, height: 174)
                 .offset(x: swim ? sin(phase) * 87 : 0, y: 79 + (swim ? (1 - cos(phase)) * 5 : 0))
                 .accessibilityHidden(true)
             HStack {

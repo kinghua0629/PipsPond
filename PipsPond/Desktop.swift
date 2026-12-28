@@ -96,7 +96,11 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
         pond.animates = false
         pond.behavior = .transient
         pond.delegate = self
-        pond.contentViewController = NSHostingController(rootView: PondPanel(model: model))
+        pond.contentViewController = NSHostingController(rootView: PondPanel(model: model, gait: gait))
+        gait.pondVisible = false
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(checkVisibility), name: NSWindow.didChangeOcclusionStateNotification,
+            object: nil)
         model.didUpdate = { [weak self] in self?.refresh() }
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(woke), name: NSWorkspace.didWakeNotification, object: nil)
@@ -108,6 +112,13 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if welcome?.isVisible == true { showWelcome() } else { showPet() }
         return true
+    }
+
+    // Hidden, closed or fully covered windows stop redrawing Pip.
+    @objc private func checkVisibility() {
+        let pondWindow = pond.contentViewController?.view.window
+        gait.petVisible = panel.occlusionState.contains(.visible)
+        gait.pondVisible = pond.isShown && pondWindow?.occlusionState.contains(.visible) == true
     }
 
     @objc private func woke() {
@@ -335,6 +346,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
         guard let view = panel.contentView else { return }
         if pondClosing != nil { pond.close() }
         let opening = !pond.isShown
+        gait.pondVisible = true
         model.tick()
         bubble.orderOut(nil)
         hover(false, immediate: true)
@@ -402,6 +414,7 @@ final class Desktop: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPopove
 
     func popoverDidClose(_ notification: Notification) {
         pondClosing = nil
+        gait.pondVisible = false
         settleForFocus()
         stopWalking()
         updateBubble()

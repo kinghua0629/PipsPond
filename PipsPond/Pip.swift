@@ -12,6 +12,8 @@ struct Pip: View {
     var seated = false
     var restingFrame = false
     var stridePhase: CGFloat?
+    /// False while nobody can see Pip, so nothing is redrawn.
+    var visible = true
     @Environment(\.accessibilityReduceMotion) private var reduce
 
     // Measured from the middle of the 236-unit drawing, facing right.
@@ -27,8 +29,11 @@ struct Pip: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 12, paused: reduce || restingFrame)) { frame in
-            let time = reduce || restingFrame ? 0 : frame.date.timeIntervalSinceReferenceDate
+        let still = reduce || restingFrame
+        // Walks and tricks already redraw Pip for every step, so breathing only needs its own
+        // frames in between. A few per second are enough for such a small movement.
+        TimelineView(Breathing(paused: still || !visible || trick != nil || stridePhase != nil)) { _ in
+            let time = still ? 0 : Date.now.timeIntervalSinceReferenceDate
             Canvas { context, size in
                 let s = min(size.width, size.height) / 236
                 let p = Pen(g: context).moved(size.width / 2, size.height / 2, scale: s)
@@ -75,6 +80,18 @@ struct Pip: View {
             }
         }
         .accessibilityLabel(asleep ? "Pip sleeping in a shell" : "Pip the terrapin")
+    }
+}
+
+private struct Breathing: TimelineSchedule {
+    let paused: Bool
+
+    func entries(from start: Date, mode: TimelineScheduleMode) -> AnyIterator<Date> {
+        var next: Date? = start
+        return AnyIterator {
+            defer { next = paused ? nil : next?.addingTimeInterval(1 / 4) }
+            return next
+        }
     }
 }
 
