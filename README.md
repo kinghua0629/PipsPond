@@ -54,6 +54,10 @@ You need Xcode 27 or later and macOS 14 or later. The native Liquid Glass treatm
 
 2. Select the **PipsPond** scheme and **My Mac**, then run.
 
+### Nightly builds
+
+Every push to `main` updates the [nightly prerelease](https://github.com/kinghua0629/PipsPond/releases/tag/nightly). Download `Pips-Pond-nightly.zip`, unzip it and move the app to Applications. Nightlies aren't notarized, so if macOS blocks the app, open **System Settings > Privacy & Security** and choose **Open Anyway**.
+
 ## First minute
 
 Choose **Try a one-minute day** in Welcome. In the pond, start Focus, log a drink of water and record a walk. Each recorded walk unlocks one accessory until all three are available. After 10 seconds, a strawberry arrives and a break starts. Try Feed, Dress up and Rest. Wake Pip or click outside the panel to go back to your desktop. The menu bar turtle reopens Welcome.

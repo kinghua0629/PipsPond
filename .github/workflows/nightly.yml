@@ -1,0 +1,73 @@
+name: Nightly
+
+# Every push to main replaces the "nightly" prerelease.
+# Pull requests are built and checked, but not published.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running build finish publishing. If several pushes queue up, only the newest waits.
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      ZIP: Pips-Pond-nightly.zip
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run model checks
+        run: |
+          mkdir -p .build
+          xcrun swiftc PipsPond/Pond.swift PipsPond/Stroll.swift Checks/PondChecks.swift -o .build/checks
+          .build/checks
+
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodebuild -project PipsPond.xcodeproj -scheme PipsPond -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath .build \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" -quiet build
+
+      - name: Package
+        run: |
+          app=".build/Build/Products/Release/Pip's Pond.app"
+          codesign --verify --strict "$app"
+          lipo -archs "$app/Contents/MacOS/Pip's Pond"
+          ditto -c -k --keepParent "$app" "$ZIP"
+
+      - name: Publish nightly
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "Automatic build $GITHUB_RUN_NUMBER of $GITHUB_SHA. It may be unstable."
+            echo
+            echo "This build isn't notarized. If macOS blocks it, open **System Settings > Privacy & Security** and choose **Open Anyway**."
+            echo
+            echo "SHA-256: \`$(shasum -a 256 "$ZIP" | cut -d ' ' -f 1)\`"
+          } > notes.md
+          title="Nightly $(date -u +%Y-%m-%d) (${GITHUB_SHA::7})"
+          if gh release view nightly > /dev/null 2>&1; then
+            gh release upload nightly "$ZIP" --clobber
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true > /dev/null
+            gh release edit nightly --title "$title" --notes-file notes.md --prerelease
+          else
+            gh release create nightly "$ZIP" --target "$GITHUB_SHA" --title "$title" \
+              --notes-file notes.md --prerelease --latest=false
+          fi
