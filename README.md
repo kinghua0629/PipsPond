@@ -97,3 +97,7 @@ Checks/RenderIcon.swift is a standalone development tool. It renders the same ve
 This is a learning prototype. The student supplied the concept, interaction requirements, examples, color reference and design feedback. OpenAI Codex assisted with prototyping, including the Swift implementation, project setup, illustration code, UX copy, tests and build verification. An AI-generated turtle sketch was explored for visual development. The current character and icon are a close redraw of the student-supplied Maryland terrapin mascot reference using Swift paths, omitting the letter mark. This adaptation needs a rights review before submission. The source logo file is not bundled. System frameworks and SF Symbols supply native controls and symbols.
 
 Before entering the Swift Student Challenge, develop and understand your own substantial contribution, verify rights for all included material, disclose all AI assistance accurately and write your own application responses. Review the current rules at https://developer.apple.com/swift-student-challenge/policy/.
+
+## License
+
+The code is available under the [MIT License](LICENSE). The license does not cover Pip’s character design, including the drawings of Pip in `Pip.swift`, the app icon and the images in `docs/images`. The design is adapted from a Maryland terrapin mascot reference and its rights haven’t been reviewed, so please don’t reuse it.
