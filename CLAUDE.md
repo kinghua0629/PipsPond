@@ -43,6 +43,7 @@ Run the model checks after changing `Pond.swift`, `Stroll.swift` or `Rub.swift`,
 - `Pip.nose(in:facesLeft:seated:)` gives the spot to rub. Update `Pip.nose` if the head is redrawn.
 - Pip is drawn in code (`Pip.swift`, using the `Pen` type in `Ink.swift`). There are no image assets besides the icons.
 - `NSPopover`'s built-in animation is off because it opens over Pip and then jumps aside. `animatePond` in `Desktop.swift` moves the whole window instead, so the corners, arrow and shadow stay together. `popoverShouldClose` delays closing until the animation ends; use `pond.close()` when the pond must close at once.
+- Every redraw of Pip costs CPU, and hidden windows keep animating. `checkVisibility` in `Desktop.swift` pauses Pip when a window can't be seen, and `Breathing` in `Pip.swift` stops while walks or tricks drive the redraws. Measure CPU use after changing either.
 - `ImageRenderer` leaves out buttons, toggles and glass. Take README screenshots from real windows.
 - `Run/` and `.build/` are ignored by Git. `Run/Pip's Pond.app` is the copy in daily use: quit it before replacing it, and don't test with its bundle ID (`local.pipspond.mac`), because that shares its saved progress. Override `PRODUCT_BUNDLE_IDENTIFIER` for test builds.
 
